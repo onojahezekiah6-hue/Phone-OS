@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function validId(value) {
+      return value is string && value.matches('^[0-9]{4}$');
+    }
+
+    match /messageIds/{messageId} {
+      // The public ID points to a Firebase Auth UID, not inbox messages.
+      allow get: if signedIn();
+      allow list: if signedIn() && resource.data.uid == request.auth.uid;
+      allow create: if signedIn()
+        && validId(messageId)
+        && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /messages/{messageId} {
+      allow get, list: if signedIn()
+        && (resource.data.senderUid == request.auth.uid
+            || resource.data.receiverUid == request.auth.uid);
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          'senderId', 'senderUid', 'receiverId', 'receiverUid', 'text', 'createdAt'
+        ])
+        && validId(request.resource.data.senderId)
+        && validId(request.resource.data.receiverId)
+        && request.resource.data.senderUid == request.auth.uid
+        && get(/databases/$(database)/documents/messageIds/$(request.resource.data.senderId)).data.uid
+          == request.auth.uid
+        && get(/databases/$(database)/documents/messageIds/$(request.resource.data.receiverId)).data.uid
+          == request.resource.data.receiverUid
+        && request.resource.data.receiverUid != request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 500
+        && request.resource.data.createdAt == request.time;
+
+      allow update, delete: if false;
+    }
+  }
+}

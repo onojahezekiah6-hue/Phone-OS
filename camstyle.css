@@ -70,6 +70,11 @@ video {
     display: none;
 }
 
+/* Mirror the front-facing preview like a normal selfie camera. */
+video.mirrored {
+    transform: scaleX(-1);
+}
+
 .placeholder {
     position: absolute;
     inset: 0;

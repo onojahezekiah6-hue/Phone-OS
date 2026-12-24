@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#eef1f8">
+    <title>Messages · Phone OS</title>
+    <link rel="stylesheet" href="messages.css">
+</head>
+<body>
+    <main class="phone-shell">
+        <header class="status-bar">
+            <a href="homescreen.html" class="back-link" aria-label="Back to home screen">‹</a>
+            <span class="brand">Messages</span>
+            <span class="status-dot" aria-hidden="true"></span>
+        </header>
+
+        <section class="welcome-view" id="welcome-view">
+            <div class="hero-icon" aria-hidden="true">●</div>
+            <p class="eyebrow">PHONE OS · PRIVATE INBOX</p>
+            <h1>Your messages,<br>your people.</h1>
+            <p class="intro">Create a four digit ID to share with friends. Your private password keeps your inbox yours.</p>
+
+            <div class="account-tabs" role="tablist" aria-label="Messages account">
+                <button class="tab active" id="create-tab" type="button" role="tab" aria-selected="true">Create ID</button>
+                <button class="tab" id="signin-tab" type="button" role="tab" aria-selected="false">I have an ID</button>
+            </div>
+
+            <form id="account-form">
+                <div class="generated-id" id="generated-id-wrap">
+                    <span>Your new ID</span>
+                    <strong id="generated-id">----</strong>
+                    <button class="refresh-id" id="refresh-id" type="button" aria-label="Generate another ID">↻</button>
+                </div>
+                <label class="field-label" for="user-id" id="id-label">Your shareable ID</label>
+                <input id="user-id" name="user-id" inputmode="numeric" autocomplete="username" maxlength="4" pattern="[0-9]{4}" placeholder="4 digit ID" required>
+                <label class="field-label" for="password">Private password</label>
+                <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+                <p class="password-note" id="password-note">Keep this private. You need it to sign in on another device.</p>
+                <button class="primary-button" id="account-submit" type="submit">Create my Messages ID <span>→</span></button>
+                <p class="account-message" id="account-message" role="status" aria-live="polite"></p>
+            </form>
+            <p class="fine-print">Messages travel over the internet. Avoid sharing passwords, addresses, or other private details.</p>
+        </section>
+
+        <section class="messages-view hidden" id="messages-view">
+            <header class="inbox-header">
+                <div>
+                    <p class="eyebrow">SIGNED IN AS</p>
+                    <h1 id="my-id">----</h1>
+                </div>
+                <button class="signout-button" id="signout" type="button">Sign out</button>
+            </header>
+            <div class="inbox-heading">
+                <div>
+                    <p class="eyebrow">YOUR PEOPLE</p>
+                    <h2>Inbox</h2>
+                </div>
+                <button class="compose-button" id="compose" type="button"><span>＋</span> New message</button>
+            </div>
+            <div class="conversation-list" id="conversation-list" aria-live="polite">
+                <p class="empty-state">Your inbox is ready. Send your first message.</p>
+            </div>
+            <p class="account-message" id="inbox-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="thread-view hidden" id="thread-view" aria-label="Conversation">
+            <header class="thread-header">
+                <button class="back-button" id="back-inbox" type="button" aria-label="Back to inbox">‹</button>
+                <div>
+                    <p class="eyebrow">CHAT WITH</p>
+                    <h2 id="thread-person">----</h2>
+                </div>
+                <span class="thread-avatar" aria-hidden="true">●</span>
+            </header>
+            <div class="thread-messages" id="thread-messages" aria-live="polite"></div>
+            <form class="reply-form" id="reply-form">
+                <label class="visually-hidden" for="reply-text">Write a message</label>
+                <textarea id="reply-text" maxlength="500" rows="1" placeholder="Message…" required></textarea>
+                <button type="submit" aria-label="Send message">↑</button>
+            </form>
+            <p class="account-message thread-status" id="thread-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <dialog class="compose-dialog" id="compose-dialog" aria-labelledby="compose-title">
+            <form id="compose-form" method="dialog">
+                <div class="dialog-heading">
+                    <div>
+                        <p class="eyebrow">START A CONVERSATION</p>
+                        <h2 id="compose-title">New message</h2>
+                    </div>
+                    <button class="dialog-close" id="close-compose" type="button" aria-label="Close">×</button>
+                </div>
+                <label class="field-label" for="recipient-id">Friend's four digit ID</label>
+                <input id="recipient-id" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="e.g. 4826" required>
+                <label class="field-label" for="first-message">Your message</label>
+                <textarea id="first-message" maxlength="500" rows="4" placeholder="Write something kind…" required></textarea>
+                <button class="primary-button" id="send-first" type="submit">Send message <span>↑</span></button>
+                <p class="account-message" id="compose-status" role="status" aria-live="polite"></p>
+            </form>
+        </dialog>
+        <footer class="home-indicator"><span></span></footer>
+    </main>
+    <script type="module" src="messages.js"></script>
+</body>
+</html>

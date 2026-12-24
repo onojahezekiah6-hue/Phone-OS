@@ -17,6 +17,7 @@ const message = document.getElementById("message");
 
 let stream = null;
 let facingMode = "environment";
+let isMirrored = false;
 let flashEnabled = false;
 let photos = [];
 
@@ -57,6 +58,11 @@ async function startCamera() {
         captureBtn.disabled = false;
 
         const track = stream.getVideoTracks()[0];
+        const settings = track.getSettings?.() || {};
+        isMirrored = settings.facingMode
+            ? settings.facingMode === "user"
+            : facingMode === "user";
+        video.classList.toggle("mirrored", isMirrored);
         const capabilities = track.getCapabilities?.() || {};
 
         flashBtn.disabled = !capabilities.torch;
@@ -93,6 +99,8 @@ function stopCamera() {
     }
 
     video.srcObject = null;
+    isMirrored = false;
+    video.classList.remove("mirrored");
     video.style.display = "none";
     placeholder.style.display = "flex";
     cameraLabel.style.display = "none";
@@ -114,13 +122,12 @@ function takePhoto() {
 
     const context = canvas.getContext("2d");
 
-    context.drawImage(
-        video,
-        0,
-        0,
-        canvas.width,
-        canvas.height
-    );
+    if (isMirrored) {
+        context.translate(canvas.width, 0);
+        context.scale(-1, 1);
+    }
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    context.setTransform(1, 0, 0, 1, 0, 0);
 
     const photo = canvas.toDataURL("image/jpeg", 0.95);
 
