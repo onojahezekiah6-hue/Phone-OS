@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f5f5f7">
+    <title>Notes</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+            margin: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            background: #e8e8ed;
+            color: #1c1c1e;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .notes-app {
+            width: min(100vw, 375px, 56.22dvh);
+            height: auto;
+            max-height: 100dvh;
+            aspect-ratio: 375 / 667;
+            padding: max(14px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+        }
+
+        .toolbar {
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .back-link,
+        .save-button {
+            padding: 8px 0;
+            border: 0;
+            background: transparent;
+            color: #e6a800;
+            font: 500 16px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .toolbar-title {
+            color: #8e8e93;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .note-title {
+            width: 100%;
+            margin: 30px 0 10px;
+            padding: 0;
+            border: 0;
+            outline: 0;
+            color: #1c1c1e;
+            font: 700 30px/1.15 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .note-date {
+            margin: 0 0 14px;
+            color: #8e8e93;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .note-body {
+            width: 100%;
+            flex: 1;
+            resize: none;
+            padding: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: #252525;
+            font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .note-body::placeholder,
+        .note-title::placeholder {
+            color: #b8b8bd;
+        }
+
+        .note-footer {
+            min-height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #8e8e93;
+            font-size: 11px;
+        }
+
+        @media (min-width: 600px) {
+            .notes-app {
+                border: 1px solid #d6d6da;
+                border-radius: 28px;
+                box-shadow: 0 16px 50px #0002;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="notes-app">
+        <header class="toolbar">
+            <a class="back-link" href="homescreen.html">‹ Home</a>
+            <span class="toolbar-title">Notes</span>
+            <button class="save-button" id="save-note" type="button">Done</button>
+        </header>
+
+        <input class="note-title" id="note-title" type="text" placeholder="Title" aria-label="Note title">
+        <p class="note-date" id="note-date"></p>
+        <textarea class="note-body" id="note-body" placeholder="Start typing" aria-label="Note text"></textarea>
+
+        <footer class="note-footer">
+            <span id="save-status" aria-live="polite">Saved on this device</span>
+            <span id="character-count">0 characters</span>
+        </footer>
+    </main>
+
+    <script>
+        const titleInput = document.getElementById('note-title');
+        const bodyInput = document.getElementById('note-body');
+        const status = document.getElementById('save-status');
+        const characterCount = document.getElementById('character-count');
+        const storageKey = 'phone-os-note';
+        let saveTimer;
+
+        document.getElementById('note-date').textContent = new Date().toLocaleDateString([], {
+            weekday: 'long',
+            month: 'long',
+            day: 'numeric',
+            year: 'numeric',
+        });
+
+        try {
+            const savedNote = JSON.parse(localStorage.getItem(storageKey) || '{}');
+            titleInput.value = savedNote.title || '';
+            bodyInput.value = savedNote.body || '';
+        } catch {
+            status.textContent = 'Notes are ready';
+        }
+
+        function updateCount() {
+            const count = bodyInput.value.length;
+            characterCount.textContent = `${count} ${count === 1 ? 'character' : 'characters'}`;
+        }
+
+        function saveNote() {
+            try {
+                localStorage.setItem(storageKey, JSON.stringify({
+                    title: titleInput.value,
+                    body: bodyInput.value,
+                }));
+                status.textContent = 'Saved on this device';
+            } catch {
+                status.textContent = 'Unable to save in this browser';
+            }
+        }
+
+        function scheduleSave() {
+            status.textContent = 'Saving…';
+            updateCount();
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(saveNote, 250);
+        }
+
+        titleInput.addEventListener('input', scheduleSave);
+        bodyInput.addEventListener('input', scheduleSave);
+        document.getElementById('save-note').addEventListener('click', saveNote);
+        updateCount();
+    </script>
+</body>
+</html>

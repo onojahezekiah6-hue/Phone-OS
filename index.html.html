@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#273a49">
+    <title>iPhone Lock Screen</title>
+    <link rel="stylesheet" href="lockstyle.css">
+</head>
+<body>
+    <main class="lockscreen" aria-label="iPhone lock screen">
+        <header class="status-bar">
+            <span id="status-time">9:41</span>
+            <span class="status-icons" aria-label="Mobile signal, Wi-Fi, and battery">
+                <span aria-hidden="true">▂▄▆</span>
+                <span aria-hidden="true">◔</span>
+                <span class="battery"><i></i></span>
+            </span>
+        </header>
+
+        <section class="clock-block" aria-label="Current date and time">
+            <p class="date" id="date">Wednesday, December 17</p>
+            <h1 class="time" id="time">9:41</h1>
+        </section>
+
+        <section class="notifications" aria-label="Notifications">
+            <h2>NOTIFICATIONS</h2>
+            <article class="notification">
+                <div class="notification-topline">
+                    <span class="app-badge messages-badge" aria-hidden="true">●</span>
+                    <span class="app-name">MESSAGES</span>
+                    <time>now</time>
+                </div>
+                <h3>Maya</h3>
+                <p>Are we still on for the science project?</p>
+            </article>
+            <article class="notification">
+                <div class="notification-topline">
+                    <span class="app-badge mail-badge" aria-hidden="true">✉</span>
+                    <span class="app-name">MAIL</span>
+                    <time>8:42 AM</time>
+                </div>
+                <h3>School updates</h3>
+                <p>Reminder: club sign-ups close this Friday.</p>
+            </article>
+            <article class="notification">
+                <div class="notification-topline">
+                    <span class="app-badge calendar-badge" aria-hidden="true">17</span>
+                    <span class="app-name">CALENDAR</span>
+                    <time>Yesterday</time>
+                </div>
+                <h3>Science project presentation</h3>
+                <p>Tomorrow · 10:00 AM</p>
+            </article>
+        </section>
+
+        <div class="unlock-slider" id="unlock-slider" aria-label="Slide to enter your PIN">
+            <span class="slider-label">slide to unlock</span>
+            <button class="slider-thumb" id="slider-thumb" type="button" aria-label="Slide right to unlock">
+                <span aria-hidden="true">›</span>
+            </button>
+        </div>
+        <div class="home-indicator" aria-hidden="true"></div>
+    </main>
+    <script src="lockscript.js"></script>
+</body>
+</html>
+

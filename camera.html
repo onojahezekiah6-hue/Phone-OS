@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapCam</title>
+    <link rel="stylesheet" href="camstyle.css">
+</head>
+<body>
+
+    <div class="camera-app">
+
+        <header class="top-bar">
+            <h1>📸Camera</h1>
+            <button id="galleryToggle" class="icon-btn"
+                    aria-label="Open gallery">▦</button>
+        </header>
+
+        <div class="camera-container">
+
+            <video id="video" autoplay playsinline muted></video>
+
+            <canvas id="canvas" hidden></canvas>
+
+            <div id="placeholder" class="placeholder">
+                <div class="camera-icon">📷</div>
+                <p>Your camera preview will appear here</p>
+                <button id="startCamera" class="start-btn">
+                    Start Camera
+                </button>
+            </div>
+
+            <div class="camera-label">LIVE</div>
+
+            <div id="message" class="message"></div>
+
+        </div>
+
+        <div class="controls">
+
+            <button id="switchCamera" class="control-btn"
+                    aria-label="Switch camera">
+                🔄
+            </button>
+
+            <button id="capture" class="capture-btn"
+                    aria-label="Take picture" disabled>
+                <span></span>
+            </button>
+
+            <button id="flash" class="control-btn"
+                    aria-label="Toggle flash">
+                ⚡
+            </button>
+
+        </div>
+
+        <div class="bottom-info">
+            <p>Capture your moments ✨</p>
+        </div>
+
+        <section id="gallery" class="gallery">
+            <div class="gallery-header">
+                <h2>Your Photos</h2>
+                <button id="closeGallery" class="close-btn">✕</button>
+            </div>
+
+            <div id="photoGrid" class="photo-grid">
+                <p class="empty-gallery">No photos yet.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="camscript.js"></script>
+</body>
+</html>

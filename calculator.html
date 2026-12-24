@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#182124">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+    <main class="calcbox" id="calcbox" aria-label="Calculator">
+        <section class="calcscreen" aria-label="Calculator display">
+            <div class="inputs">
+                <input type="text" id="input1" aria-label="First number" readonly>
+                <input type="text" id="opt" aria-label="Operation" readonly>
+                <input type="text" id="input2" aria-label="Second number" readonly>
+            </div>
+            <div class="ansdisplay" id="display" aria-live="polite"></div>
+        </section>
+        <div class="row1">
+            <button class="calcbut" onclick="typenine()">9</button>
+            <button class="calcbut" onclick="typeeight()">8</button>
+            <button class="calcbut" onclick="typeseven()">7</button>
+            <button class="calcbut operator" onclick="typeplus()">+</button>
+        </div>
+        <div class="row2">
+            <button class="calcbut" onclick="typesix()">6</button>
+            <button class="calcbut" onclick="typefive()">5</button>
+            <button class="calcbut" onclick="typefour()">4</button>
+            <button class="calcbut operator" onclick="typeminus()">−</button>
+        </div>
+        <div class="row3">
+            <button class="calcbut" onclick="typethree()">3</button>
+            <button class="calcbut" onclick="typetwo()">2</button>
+            <button class="calcbut" onclick="typeone()">1</button>
+            <button class="calcbut operator" onclick="typemultiply()">×</button>
+        </div>
+        <div class="row4">
+            <button class="calcbut" onclick="typezero()">0</button>
+            <button class="calcbut" onclick="typedzero()">00</button>
+            <button class="calcbut" onclick="typedot()">.</button>
+            <button class="calcbut operator" onclick="typedivide()">÷</button>
+        </div>
+        <div class="row5">
+            <button class="eqbut" onclick="calc()">=</button>
+            <button class="calcbut clear" onclick="typeclear()">C</button>
+        </div>
+    </main>
+    <p id="status" hidden>input1</p>
+    <script src="calculator.js"></script>
+</body>
+</html>

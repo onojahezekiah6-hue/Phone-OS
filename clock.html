@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101114">
+    <title>Clock</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+            margin: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            background: #e8e8ed;
+            color: #f5f5f7;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .clock-app {
+            width: min(100vw, 375px, 56.22dvh);
+            height: auto;
+            max-height: 100dvh;
+            aspect-ratio: 375 / 667;
+            padding: max(16px, env(safe-area-inset-top)) 22px max(22px, env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #101114;
+        }
+
+        .toolbar {
+            width: 100%;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .home-link,
+        .format-button {
+            padding: 8px 0;
+            border: 0;
+            background: transparent;
+            color: #f5b84b;
+            font: 500 15px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .toolbar-title {
+            color: #f5f5f7;
+            font-size: 15px;
+            font-weight: 650;
+        }
+
+        .clock-face {
+            width: min(72vw, 252px);
+            aspect-ratio: 1;
+            margin-top: clamp(38px, 9vh, 70px);
+            position: relative;
+            border: 1px solid #48494e;
+            border-radius: 50%;
+            background: radial-gradient(circle at center, #202126 0 3px, transparent 4px), #17181c;
+            box-shadow: 0 14px 38px #0007, inset 0 0 25px #0005;
+        }
+
+        .tick {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            width: 2px;
+            height: 9px;
+            border-radius: 2px;
+            background: #dedee3;
+            transform-origin: 50% calc((min(72vw, 252px) / 2) - 8px);
+        }
+
+        .number {
+            position: absolute;
+            color: #f4f4f5;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .number-12 { top: 19px; left: 50%; transform: translateX(-50%); }
+        .number-3 { top: 50%; right: 20px; transform: translateY(-50%); }
+        .number-6 { bottom: 17px; left: 50%; transform: translateX(-50%); }
+        .number-9 { top: 50%; left: 20px; transform: translateY(-50%); }
+
+        .hand {
+            position: absolute;
+            z-index: 2;
+            bottom: 50%;
+            left: 50%;
+            border-radius: 999px;
+            transform-origin: 50% 100%;
+            transform: translateX(-50%) rotate(0deg);
+        }
+
+        .hour-hand {
+            width: 5px;
+            height: 62px;
+            background: #f6f6f8;
+        }
+
+        .minute-hand {
+            width: 3px;
+            height: 88px;
+            background: #f6f6f8;
+        }
+
+        .second-hand {
+            width: 2px;
+            height: 99px;
+            background: #f2b544;
+        }
+
+        .clock-pin {
+            position: absolute;
+            z-index: 3;
+            top: 50%;
+            left: 50%;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #f2b544;
+            transform: translate(-50%, -50%);
+        }
+
+        .digital-time {
+            margin-top: 38px;
+            color: #fff;
+            font-size: clamp(47px, 14vw, 58px);
+            line-height: 1;
+            font-weight: 300;
+            letter-spacing: -2px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .date-line {
+            margin: 12px 0 0;
+            color: #a7a7ae;
+            font-size: 15px;
+        }
+
+        .timezone {
+            margin: 8px 0 0;
+            color: #777980;
+            font-size: 12px;
+        }
+
+        .bottom-note {
+            margin-top: auto;
+            padding-top: 22px;
+            color: #777980;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        @media (min-width: 600px) {
+            .clock-app {
+                border: 1px solid #303136;
+                border-radius: 28px;
+                box-shadow: 0 16px 50px #0003;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="clock-app">
+        <header class="toolbar">
+            <a class="home-link" href="homescreen.html">‹ Home</a>
+            <span class="toolbar-title">Clock</span>
+            <button class="format-button" id="format-toggle" type="button">24H</button>
+        </header>
+
+        <div class="clock-face" id="clock-face" role="img" aria-label="Analog clock">
+            <span class="number number-12">12</span>
+            <span class="number number-3">3</span>
+            <span class="number number-6">6</span>
+            <span class="number number-9">9</span>
+            <span class="hand hour-hand" id="hour-hand"></span>
+            <span class="hand minute-hand" id="minute-hand"></span>
+            <span class="hand second-hand" id="second-hand"></span>
+            <span class="clock-pin"></span>
+        </div>
+
+        <div class="digital-time" id="digital-time">9:41:00</div>
+        <p class="date-line" id="date-line"></p>
+        <p class="timezone" id="timezone"></p>
+        <p class="bottom-note">Your local time</p>
+    </main>
+
+    <script>
+        const hourHand = document.getElementById('hour-hand');
+        const minuteHand = document.getElementById('minute-hand');
+        const secondHand = document.getElementById('second-hand');
+        const digitalTime = document.getElementById('digital-time');
+        const dateLine = document.getElementById('date-line');
+        const formatToggle = document.getElementById('format-toggle');
+        let use24HourTime = true;
+        try {
+            use24HourTime = localStorage.getItem('phone-os-time-format') !== '12';
+        } catch {}
+        formatToggle.textContent = use24HourTime ? '12H' : '24H';
+
+        function updateClock() {
+            const now = new Date();
+            const seconds = now.getSeconds();
+            const minutes = now.getMinutes();
+            const hours = now.getHours();
+
+            hourHand.style.transform = `translateX(-50%) rotate(${(hours % 12) * 30 + minutes * 0.5}deg)`;
+            minuteHand.style.transform = `translateX(-50%) rotate(${minutes * 6 + seconds * 0.1}deg)`;
+            secondHand.style.transform = `translateX(-50%) rotate(${seconds * 6}deg)`;
+            digitalTime.textContent = now.toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: !use24HourTime,
+            });
+            dateLine.textContent = now.toLocaleDateString([], {
+                weekday: 'long',
+                month: 'long',
+                day: 'numeric',
+            });
+        }
+
+        formatToggle.addEventListener('click', () => {
+            use24HourTime = !use24HourTime;
+            formatToggle.textContent = use24HourTime ? '12H' : '24H';
+            try {
+                localStorage.setItem('phone-os-time-format', use24HourTime ? '24' : '12');
+            } catch {}
+            updateClock();
+        });
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>
+
+

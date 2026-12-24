@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f2f2f7">
+    <title>Settings</title>
+    <style>
+        * { box-sizing: border-box; }
+        html, body { width: 100%; min-height: 100%; margin: 0; }
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            background: #e7e7ec;
+            color: #1c1c1e;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .settings-app {
+            width: min(100vw, 375px, 56.22dvh);
+            height: auto;
+            max-height: 100dvh;
+            aspect-ratio: 375 / 667;
+            padding: max(14px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            background: #f2f2f7;
+        }
+        .toolbar {
+            min-height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .back-link {
+            color: #087cf0;
+            font-size: 16px;
+            text-decoration: none;
+        }
+        .toolbar h1 { margin: 0; font-size: 17px; }
+        .section-title {
+            margin: 24px 0 8px 4px;
+            color: #6e6e75;
+            font-size: 12px;
+            font-weight: 650;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+        }
+        .group {
+            padding: 14px;
+            border: 1px solid #e3e3e8;
+            border-radius: 16px;
+            background: #fff;
+        }
+        .wallpapers {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .wallpaper-option {
+            min-height: 82px;
+            padding: 7px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: space-between;
+            border: 2px solid transparent;
+            border-radius: 13px;
+            background: #f7f7f9;
+            color: #26262a;
+            font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            text-align: left;
+            cursor: pointer;
+        }
+        .wallpaper-option.selected { border-color: #087cf0; }
+        .wallpaper-preview {
+            min-height: 48px;
+            border-radius: 8px;
+        }
+        .wallpaper-preview.sunset { background: linear-gradient(145deg, #5f9ed3, #a779bd 62%, #ffc18d); }
+        .wallpaper-preview.ocean { background: linear-gradient(145deg, #06345d, #1687ae 58%, #7de0cf); }
+        .wallpaper-preview.forest { background: linear-gradient(145deg, #0d3c36, #33936c 58%, #b7cc74); }
+        .wallpaper-preview.night { background: linear-gradient(145deg, #10172f, #3e367a 58%, #ba5e9f); }
+        .setting-row {
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .setting-row + .setting-row {
+            border-top: 1px solid #eeeeF1;
+        }
+        .setting-label { font-size: 14px; }
+        .segmented {
+            padding: 3px;
+            display: flex;
+            gap: 2px;
+            border-radius: 9px;
+            background: #e9e9ee;
+        }
+        .segment {
+            min-width: 54px;
+            padding: 7px 9px;
+            border: 0;
+            border-radius: 7px;
+            background: transparent;
+            color: #33333a;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .segment.selected {
+            background: #fff;
+            box-shadow: 0 1px 4px #0002;
+        }
+        .reset-button {
+            width: 100%;
+            min-height: 42px;
+            border: 0;
+            border-radius: 12px;
+            background: #fff;
+            color: #e04b48;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .status {
+            min-height: 22px;
+            margin: 14px 0 0;
+            color: #777780;
+            font-size: 12px;
+            text-align: center;
+        }
+        @media (min-width: 600px) {
+            .settings-app { border: 1px solid #d6d6da; border-radius: 28px; box-shadow: 0 16px 50px #0002; }
+        }
+    </style>
+</head>
+<body>
+    <main class="settings-app">
+        <header class="toolbar">
+            <a class="back-link" href="homescreen.html">‹ Home</a>
+            <h1>Settings</h1>
+            <span aria-hidden="true" style="width:42px"></span>
+        </header>
+
+        <h2 class="section-title">Wallpaper</h2>
+        <section class="group wallpapers" aria-label="Choose a home screen background">
+            <button class="wallpaper-option" type="button" data-wallpaper="sunset">
+                <span class="wallpaper-preview sunset"></span>
+                Sunset
+            </button>
+            <button class="wallpaper-option" type="button" data-wallpaper="ocean">
+                <span class="wallpaper-preview ocean"></span>
+                Ocean
+            </button>
+            <button class="wallpaper-option" type="button" data-wallpaper="forest">
+                <span class="wallpaper-preview forest"></span>
+                Forest
+            </button>
+            <button class="wallpaper-option" type="button" data-wallpaper="night">
+                <span class="wallpaper-preview night"></span>
+                Night
+            </button>
+        </section>
+
+        <h2 class="section-title">Clock</h2>
+        <section class="group">
+            <div class="setting-row">
+                <span class="setting-label">Time format</span>
+                <div class="segmented" role="group" aria-label="Time format">
+                    <button class="segment" type="button" data-time-format="12">12 hour</button>
+                    <button class="segment" type="button" data-time-format="24">24 hour</button>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="section-title">Preferences</h2>
+        <button class="reset-button" id="reset-settings" type="button">Reset to defaults</button>
+        <p class="status" id="settings-status" aria-live="polite">Changes are saved on this device.</p>
+    </main>
+
+    <script>
+        const wallpaperOptions = [...document.querySelectorAll('[data-wallpaper]')];
+        const timeOptions = [...document.querySelectorAll('[data-time-format]')];
+        const status = document.getElementById('settings-status');
+        const defaults = { wallpaper: 'sunset', timeFormat: '24' };
+
+        function readPreference(key, fallback) {
+            try {
+                return localStorage.getItem(key) || fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        function savePreference(key, value) {
+            try {
+                localStorage.setItem(key, value);
+                status.textContent = 'Changes are saved on this device.';
+            } catch {
+                status.textContent = 'This browser could not save the change.';
+            }
+        }
+
+        function refreshSelections() {
+            const currentWallpaper = readPreference('phone-os-wallpaper', defaults.wallpaper);
+            const currentTimeFormat = readPreference('phone-os-time-format', defaults.timeFormat);
+
+            wallpaperOptions.forEach((option) => {
+                const selected = option.dataset.wallpaper === currentWallpaper;
+                option.classList.toggle('selected', selected);
+                option.setAttribute('aria-pressed', String(selected));
+            });
+
+            timeOptions.forEach((option) => {
+                const selected = option.dataset.timeFormat === currentTimeFormat;
+                option.classList.toggle('selected', selected);
+                option.setAttribute('aria-pressed', String(selected));
+            });
+        }
+
+        wallpaperOptions.forEach((option) => {
+            option.addEventListener('click', () => {
+                savePreference('phone-os-wallpaper', option.dataset.wallpaper);
+                refreshSelections();
+            });
+        });
+
+        timeOptions.forEach((option) => {
+            option.addEventListener('click', () => {
+                savePreference('phone-os-time-format', option.dataset.timeFormat);
+                refreshSelections();
+            });
+        });
+
+        document.getElementById('reset-settings').addEventListener('click', () => {
+            try {
+                localStorage.removeItem('phone-os-wallpaper');
+                localStorage.removeItem('phone-os-time-format');
+            } catch {
+                status.textContent = 'This browser could not reset preferences.';
+            }
+            refreshSelections();
+            status.textContent = 'Settings restored to defaults.';
+        });
+
+        refreshSelections();
+    </script>
+</body>
+</html>

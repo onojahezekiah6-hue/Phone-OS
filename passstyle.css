@@ -1,0 +1,141 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    overflow: auto;
+    background: #24394a url("lsbackg.webp") center / cover no-repeat;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.passkey {
+    width: min(100%, 375px);
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: max(24px, env(safe-area-inset-top)) 18px max(30px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.passinfo {
+    margin: 0 0 14px;
+    color: white;
+    font-size: 16px;
+    text-align: center;
+}
+
+.passinput-wrap {
+    min-height: 58px;
+    display: grid;
+    place-items: center;
+}
+
+.passinput {
+    width: 180px;
+    height: 52px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: white;
+    font-size: 38px;
+    letter-spacing: 10px;
+    text-align: center;
+}
+
+#inputstatus {
+    min-height: 22px;
+    margin: 4px 0 16px;
+    color: white;
+    font-size: 14px;
+    text-align: center;
+}
+
+.keypad {
+    width: min(100%, 270px);
+}
+
+.keypad .row1,
+.keypad .row2,
+.keypad .row3,
+.keypad .row4 {
+    display: grid;
+    grid-template-columns: repeat(3, 70px);
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.passbutt {
+    width: 70px;
+    height: 70px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: rgba(164, 185, 185, 0.12);
+    color: white;
+    font: 500 22px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.passbutt:active {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(0.96);
+}
+
+.icon-button {
+    border-color: transparent;
+    background: transparent;
+}
+
+.icon-button img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+@media (max-height: 600px) {
+    .passkey {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .passinfo {
+        margin-bottom: 4px;
+    }
+
+    #inputstatus {
+        margin-bottom: 6px;
+    }
+
+    .keypad .row1,
+    .keypad .row2,
+    .keypad .row3,
+    .keypad .row4 {
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+
+    .passbutt {
+        width: 62px;
+        height: 62px;
+    }
+}

@@ -1,0 +1,131 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #253238, #101518);
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.calcbox {
+    width: min(100%, 375px);
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: max(24px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(71, 74, 71, 0.708);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 18px;
+}
+
+.calcscreen {
+    min-height: 142px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #f5f5f5;
+    color: #171717;
+}
+
+.inputs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 8px;
+}
+
+.inputs input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 20px;
+    line-height: 1.3;
+    text-align: right;
+}
+
+#opt {
+    width: 26px;
+    text-align: center;
+}
+
+.ansdisplay {
+    min-height: 34px;
+    overflow: hidden;
+    font-size: clamp(24px, 8vw, 34px);
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.row1,
+.row2,
+.row3,
+.row4,
+.row5 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.calcbut,
+.eqbut {
+    min-width: 0;
+    min-height: 54px;
+    padding: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    border-radius: 12px;
+    background: rgba(4, 4, 4, 0.5);
+    color: white;
+    font: 500 22px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.calcbut:active,
+.eqbut:active {
+    filter: brightness(1.35);
+    transform: scale(0.97);
+}
+
+.operator,
+.eqbut {
+    background: rgba(130, 133, 130, 0.72);
+}
+
+.row5 .eqbut {
+    grid-column: span 3;
+}
+
+.row5 .clear {
+    grid-column: span 1;
+}
+
+@media (min-width: 600px) {
+    .calcbox {
+        min-height: min(100dvh, 667px);
+        border-radius: 20px;
+    }
+}
+

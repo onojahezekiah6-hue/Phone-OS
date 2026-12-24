@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f4f4f7">
+    <title>Safari</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+            margin: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            background: #e8e8ed;
+            color: #1c1c1e;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .browser-app {
+            width: min(100vw, 375px, 56.22dvh);
+            height: auto;
+            max-height: 100dvh;
+            aspect-ratio: 375 / 667;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: #f4f4f7;
+        }
+
+        .topbar {
+            min-height: 52px;
+            padding: max(8px, env(safe-area-inset-top)) 14px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .home-link,
+        .toolbar-button {
+            border: 0;
+            background: transparent;
+            color: #087cf0;
+            font: 500 15px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .brand {
+            color: #66666d;
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        .address-row {
+            padding: 4px 12px 10px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .address-input {
+            min-width: 0;
+            height: 40px;
+            flex: 1;
+            padding: 0 13px;
+            border: 1px solid #e1e1e6;
+            border-radius: 12px;
+            outline: none;
+            background: #fff;
+            color: #222;
+            font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            box-shadow: 0 2px 7px #0000000a;
+        }
+
+        .address-input:focus {
+            border-color: #8dbef4;
+        }
+
+        .go-button {
+            width: 48px;
+            border: 0;
+            border-radius: 12px;
+            background: #087cf0;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+        .browser-view {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .start-page {
+            position: absolute;
+            inset: 0;
+            padding: 58px 24px 24px;
+            overflow-y: auto;
+            background: linear-gradient(160deg, #f8fbff, #eef5ff);
+        }
+
+        .welcome-mark {
+            width: 62px;
+            height: 62px;
+            margin: 0 auto 20px;
+            display: grid;
+            place-items: center;
+            border-radius: 20px;
+            background: radial-gradient(circle, #fff 0 48%, #e8f7ff 49% 55%, #34a9eb 56%);
+            color: #168cd1;
+            font-size: 38px;
+            font-weight: 300;
+        }
+
+        .start-page h1 {
+            margin: 0 0 8px;
+            font-size: 27px;
+            text-align: center;
+        }
+
+        .start-page > p {
+            margin: 0 0 34px;
+            color: #767680;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .favorites-title {
+            margin: 0 0 12px;
+            color: #6d6d75;
+            font-size: 12px;
+            font-weight: 650;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .favorites {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .favorite {
+            min-height: 78px;
+            padding: 10px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            border: 1px solid #e7eaf0;
+            border-radius: 15px;
+            background: #fff;
+            color: #33343a;
+            font-size: 11px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .favorite-icon {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: #eaf3ff;
+            color: #087cf0;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .site-frame {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: white;
+        }
+
+        .site-frame[hidden] {
+            display: none;
+        }
+
+        .bottom-bar {
+            min-height: 48px;
+            padding: 6px 20px max(8px, env(safe-area-inset-bottom));
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            border-top: 1px solid #dedee3;
+            background: #f9f9fb;
+        }
+
+        .nav-button {
+            width: 40px;
+            height: 34px;
+            border: 0;
+            background: transparent;
+            color: #087cf0;
+            font-size: 23px;
+            cursor: pointer;
+        }
+
+        .nav-button:disabled {
+            color: #b8b8bf;
+        }
+
+        .open-external {
+            color: #087cf0;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .hint {
+            margin: 14px 5px 0;
+            color: #8a8a92;
+            font-size: 11px;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        @media (min-width: 600px) {
+            .browser-app {
+                border: 1px solid #d6d6da;
+                border-radius: 28px;
+                box-shadow: 0 16px 50px #0002;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="browser-app" aria-label="Safari-style web browser">
+        <header class="topbar">
+            <a class="home-link" href="homescreen.html">‹ Home</a>
+            <span class="brand">Safari</span>
+            <button class="toolbar-button" id="reload-page" type="button" aria-label="Reload page">↻</button>
+        </header>
+
+        <form class="address-row" id="address-form">
+            <input class="address-input" id="address" type="text" inputmode="url" autocomplete="url" placeholder="Search or enter website name" aria-label="Search or enter website address">
+            <button class="go-button" type="submit">Go</button>
+        </form>
+
+        <section class="browser-view" aria-label="Web page">
+            <div class="start-page" id="start-page">
+                <div class="welcome-mark" aria-hidden="true">➤</div>
+                <h1>Welcome to Safari</h1>
+                <p>Search the web or open a website.</p>
+                <h2 class="favorites-title">Favorites</h2>
+                <div class="favorites">
+                    <button class="favorite" type="button" data-url="https://www.wikipedia.org">
+                        <span class="favorite-icon">W</span>
+                        Wikipedia
+                    </button>
+                    <button class="favorite" type="button" data-url="https://www.weather.com">
+                        <span class="favorite-icon">☀</span>
+                        Weather
+                    </button>
+                    <button class="favorite" type="button" data-url="https://www.nasa.gov">
+                        <span class="favorite-icon">✦</span>
+                        NASA
+                    </button>
+                </div>
+                <p class="hint">Some websites block previews inside other pages. Use the ↗ button below to open one directly.</p>
+            </div>
+            <iframe class="site-frame" id="site-frame" title="Website preview" hidden></iframe>
+        </section>
+
+        <footer class="bottom-bar">
+            <button class="nav-button" id="back-button" type="button" aria-label="Go back">‹</button>
+            <button class="nav-button" id="forward-button" type="button" aria-label="Go forward">›</button>
+            <button class="nav-button" id="home-button" type="button" aria-label="Show start page">⌂</button>
+            <a class="open-external" id="open-external" href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">↗ Open</a>
+        </footer>
+    </main>
+
+    <script>
+        const addressInput = document.getElementById('address');
+        const addressForm = document.getElementById('address-form');
+        const startPage = document.getElementById('start-page');
+        const siteFrame = document.getElementById('site-frame');
+        const openExternal = document.getElementById('open-external');
+
+        function getWebAddress(value) {
+            const text = value.trim();
+            if (!text) return '';
+
+            if (/^https?:\/\//i.test(text)) {
+                return text;
+            }
+
+            if (text.includes('.') && !text.includes(' ')) {
+                return `https://${text}`;
+            }
+
+            return `https://www.google.com/search?q=${encodeURIComponent(text)}`;
+        }
+
+        function openAddress(value) {
+            const webAddress = getWebAddress(value);
+            if (!webAddress) return;
+
+            addressInput.value = webAddress;
+            openExternal.href = webAddress;
+            startPage.hidden = true;
+            siteFrame.hidden = false;
+            siteFrame.src = webAddress;
+        }
+
+        addressForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            openAddress(addressInput.value);
+        });
+
+        document.querySelectorAll('[data-url]').forEach((favorite) => {
+            favorite.addEventListener('click', () => openAddress(favorite.dataset.url));
+        });
+
+        document.getElementById('reload-page').addEventListener('click', () => {
+            if (siteFrame.hidden) return;
+            siteFrame.src = siteFrame.src;
+        });
+
+        document.getElementById('back-button').addEventListener('click', () => {
+            try {
+                siteFrame.contentWindow.history.back();
+            } catch {
+                // Browsers restrict history access for some cross-site frames.
+            }
+        });
+
+        document.getElementById('forward-button').addEventListener('click', () => {
+            try {
+                siteFrame.contentWindow.history.forward();
+            } catch {
+                // Browsers restrict history access for some cross-site frames.
+            }
+        });
+
+        document.getElementById('home-button').addEventListener('click', () => {
+            siteFrame.src = 'about:blank';
+            siteFrame.hidden = true;
+            startPage.hidden = false;
+            addressInput.value = '';
+            openExternal.href = 'https://www.wikipedia.org';
+        });
+    </script>
+</body>
+</html>

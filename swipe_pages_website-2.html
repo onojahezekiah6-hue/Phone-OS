@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Swipe Pages</title>
+</head>
+<body>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body { background: #0b1020; color: white; touch-action: pan-y; }
+    .app { height: 100dvh; width: 100%; position: relative; overflow: hidden; }
+    .pages { height: 100%; width: 100%; display: flex; transition: transform 420ms cubic-bezier(.22,.8,.25,1); will-change: transform; }
+    .page { flex: 0 0 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 28px; position: relative; overflow: hidden; }
+    .page::before { content: ""; position: absolute; width: 290px; height: 290px; border-radius: 50%; background: rgba(255,255,255,.10); top: -90px; right: -80px; }
+    .page::after { content: ""; position: absolute; width: 210px; height: 210px; border-radius: 50%; background: rgba(255,255,255,.08); bottom: -70px; left: -65px; }
+    .one { background: linear-gradient(145deg, #111827, #4338ca 65%, #7c3aed); }
+    .two { background: linear-gradient(145deg, #064e3b, #059669 60%, #a3e635); color: #052e25; }
+    .three { background: linear-gradient(145deg, #7f1d1d, #e11d48 60%, #fb923c); }
+    .four { background: linear-gradient(145deg, #082f49, #0284c7 60%, #67e8f9); color: #082f49; }
+    .content { position: relative; z-index: 1; max-width: 520px; width: 100%; text-align: center; }
+    .eyebrow { font-size: .78rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; opacity: .8; }
+    h1 { font-size: clamp(2.5rem, 9vw, 5rem); line-height: .98; letter-spacing: -.055em; margin: 16px 0; }
+    p { font-size: clamp(1rem, 3.5vw, 1.2rem); line-height: 1.65; margin: 0 auto; max-width: 38ch; opacity: .9; }
+    .hint { display: inline-flex; align-items: center; gap: 9px; margin-top: 28px; padding: 11px 15px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); border-radius: 999px; font-size: .9rem; backdrop-filter: blur(8px); }
+    .dots { position: absolute; z-index: 5; bottom: max(22px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; gap: 9px; padding: 10px 14px; border-radius: 999px; background: rgba(0,0,0,.22); backdrop-filter: blur(10px); }
+    .dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.48); cursor: pointer; transition: all .2s; }
+    .dot.active { width: 23px; border-radius: 8px; background: white; }
+    .counter { position: absolute; top: max(22px, env(safe-area-inset-top)); right: 22px; z-index: 5; font-size: .8rem; letter-spacing: .12em; font-weight: 800; padding: 9px 12px; border-radius: 99px; background: rgba(0,0,0,.2); }
+    .nav { position: absolute; z-index: 5; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; color: white; background: rgba(0,0,0,.2); cursor: pointer; font-size: 1.2rem; display: grid; place-items: center; }
+    .prev { left: 14px; } .next { right: 14px; }
+    .nav:disabled { opacity: .25; cursor: default; }
+    .tip { position: absolute; z-index: 5; top: max(22px, env(safe-area-inset-top)); left: 18px; font-size: .75rem; opacity: .75; }
+    @media (min-width: 700px) { .page { padding: 60px; } .nav { width: 50px; height: 50px; } }
+    @media (prefers-reduced-motion: reduce) { .pages { transition: none; } }
+  </style>  
+  <main class="app" aria-label="Swipeable webpage demo">
+    <div class="tip">SWIPE TO EXPLORE</div>
+    <div class="counter" id="counter">01 / 04</div>
+    <button class="nav prev" id="prev" aria-label="Previous page">‹</button>
+    <button class="nav next" id="next" aria-label="Next page">›</button>
+    <div class="pages" id="pages">
+      <section class="page one" aria-label="Page 1">
+        <div class="content">
+          <div class="eyebrow">Page 01 · Welcome</div>
+          <h1>Swipe.<br>Discover.</h1>
+          <p>A smooth, full-screen website experience. Swipe horizontally to move from one page to the next.</p>
+          <div class="hint">← Swipe left or right →</div>
+        </div>
+      </section>
+      <section class="page two" aria-label="Page 2">
+        <div class="content">
+          <div class="eyebrow">Page 02 · Ideas</div>
+          <h1>Think<br>bigger.</h1>
+          <p>Use each screen as a separate section for your projects, services, portfolio, or story.</p>
+          <div class="hint">02 — Ideas & creativity</div>
+        </div>
+      </section>
+      <section class="page three" aria-label="Page 3">
+        <div class="content">
+          <div class="eyebrow">Page 03 · Create</div>
+          <h1>Make it<br>happen.</h1>
+          <p>Replace this sample content with your own text, images, buttons, and links.</p>
+          <div class="hint">03 — Build something great</div>
+        </div>
+      </section>
+      <section class="page four" aria-label="Page 4">
+        <div class="content">
+          <div class="eyebrow">Page 04 · Connect</div>
+          <h1>Let's<br>connect.</h1>
+          <p>Your final page could include contact information, social links, or a call to action.</p>
+          <div class="hint">04 — Thanks for visiting</div>
+        </div>
+      </section>
+    </div>
+    <div class="dots" id="dots" aria-label="Choose page">
+      <button class="dot active" aria-label="Go to page 1"></button>
+      <button class="dot" aria-label="Go to page 2"></button>
+      <button class="dot" aria-label="Go to page 3"></button>
+      <button class="dot" aria-label="Go to page 4"></button>
+    </div>
+  </main>
+  <script>
+    const track = document.getElementById('pages');
+    const dots = [...document.querySelectorAll('.dot')];
+    const counter = document.getElementById('counter');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    let index = 0;
+    let startX = 0, startY = 0, lastX = 0, lastY = 0;
+    let tracking = false;
+
+    function showPage(newIndex) {
+      index = Math.max(0, Math.min(dots.length - 1, newIndex));
+      track.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+        dot.setAttribute('aria-current', i === index ? 'page' : 'false');
+      });
+      counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(dots.length).padStart(2, '0')}`;
+      prev.disabled = index === 0;
+      next.disabled = index === dots.length - 1;
+    }
+
+    dots.forEach((dot, i) => dot.addEventListener('click', () => showPage(i)));
+    prev.addEventListener('click', () => showPage(index - 1));
+    next.addEventListener('click', () => showPage(index + 1));
+
+    // Touch swipes on phones/tablets and pointer swipes with a mouse.
+    track.addEventListener('pointerdown', e => {
+      tracking = true;
+      startX = lastX = e.clientX;
+      startY = lastY = e.clientY;
+      track.style.transition = 'none';
+      if (e.pointerType === 'mouse') track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener('pointermove', e => {
+      if (!tracking) return;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      const dx = lastX - startX;
+      const dy = lastY - startY;
+      // Only drag when the gesture is clearly horizontal.
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8) {
+        const resisted = (index === 0 && dx > 0) || (index === dots.length - 1 && dx < 0) ? dx * .22 : dx;
+        track.style.transform = `translateX(calc(-${index * 100}% + ${resisted}px))`;
+      }
+    });
+    function endSwipe() {
+      if (!tracking) return;
+      tracking = false;
+      track.style.transition = '';
+      const dx = lastX - startX;
+      const dy = lastY - startY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        showPage(index + (dx < 0 ? 1 : -1));
+      } else {
+        showPage(index);
+      }
+    }
+    track.addEventListener('pointerup', endSwipe);
+    track.addEventListener('pointercancel', endSwipe);
+    track.addEventListener('lostpointercapture', endSwipe);
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') showPage(index + 1);
+      if (e.key === 'ArrowLeft') showPage(index - 1);
+    });
+    showPage(0);
+  </script>
+</body>
+</html>
